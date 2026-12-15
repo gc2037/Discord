@@ -208,6 +208,63 @@
       document.addEventListener("keydown", handleEscape, { once: true });
     }
     function handleEscape(event) { if (event.key === "Escape") closeOverlay(); }
+    function helperReply(question) {
+      const text = question.toLowerCase();
+      const channelNames = state.channels.map(channel => `#${channel.name}`).join(", ");
+      if (/screen|camera|video|share/.test(text)) {
+        return "Use the screen-share or camera buttons in the top bar. Your browser will ask permission and show a local preview only; it is not broadcast to other people.";
+      }
+      if (/developer|dev mode|passcode|password/.test(text)) {
+        return "Open Dev mode in the top bar and enter 8126. This is a demo-only passcode, not secure authentication.";
+      }
+      if (/channel|community|room/.test(text)) {
+        return `Your available channels are ${channelNames}. Use the + beside Text channels to add one.`;
+      }
+      if (/search|find/.test(text)) {
+        return "Type into Search messages in the top bar to filter messages in the current channel.";
+      }
+      if (/react|emoji/.test(text)) {
+        return "Use the reaction chips under a message, or the + Add reaction button. The smiley beside the composer inserts a wave into your draft.";
+      }
+      if (/message|send|post|chat/.test(text)) {
+        return "Write in the message box at the bottom and press Enter to send. Use Shift + Enter to add a line break.";
+      }
+      return `I can help with channels, messages, search, reactions, camera/screen previews, and developer mode. There are ${state.channels.length} channels and ${state.messages.length} messages in this local demo.`;
+    }
+    function openAIHelper() {
+      showModal("Orbit AI helper", "Ask about using Orbit or try one of the suggestions.", `
+        <div class="assistant-notice"><strong>Local preview:</strong> built-in help only. No AI model is connected, and nothing you type is sent anywhere.</div>
+        <div class="assistant-chat" id="assistantChat" aria-live="polite"><div class="assistant-bubble reply">Hi! I can help you find your way around this chat prototype.</div></div>
+        <div class="assistant-suggestions">
+          <button type="button" class="assistant-suggestion" data-question="How do I share my screen?">Share my screen</button>
+          <button type="button" class="assistant-suggestion" data-question="How do I add a channel?">Add a channel</button>
+          <button type="button" class="assistant-suggestion" data-question="How do I use developer mode?">Developer mode</button>
+        </div>
+        <form class="assistant-form" id="assistantForm"><input class="modal-input" id="assistantInput" aria-label="Ask the helper" placeholder="Ask a question..." autocomplete="off"><button class="btn primary" type="submit">Ask</button></form>`, "");
+      const chat = document.getElementById("assistantChat");
+      const input = document.getElementById("assistantInput");
+      function sendQuestion(question) {
+        const prompt = question.trim();
+        if (!prompt) return;
+        const userBubble = document.createElement("div");
+        userBubble.className = "assistant-bubble user";
+        userBubble.textContent = prompt;
+        chat.appendChild(userBubble);
+        const replyBubble = document.createElement("div");
+        replyBubble.className = "assistant-bubble reply";
+        replyBubble.textContent = helperReply(prompt);
+        chat.appendChild(replyBubble);
+        chat.scrollTop = chat.scrollHeight;
+        input.value = "";
+      }
+      document.getElementById("assistantForm").addEventListener("submit", event => {
+        event.preventDefault();
+        sendQuestion(input.value);
+        input.focus();
+      });
+      document.querySelectorAll(".assistant-suggestion").forEach(button => button.addEventListener("click", () => sendQuestion(button.dataset.question)));
+      input.focus();
+    }
     function requestDevMode() {
       if (state.devMode) { openDevPanel(); return; }
       showModal("Unlock developer mode", "Enter your developer passcode to open the local diagnostics panel.", `
@@ -257,6 +314,7 @@
     });
     document.getElementById("searchInput").addEventListener("input", event => { state.search = event.target.value.trim(); renderMessages(); });
     document.getElementById("devModeButton").addEventListener("click", requestDevMode);
+    document.getElementById("aiHelperButton").addEventListener("click", openAIHelper);
     document.getElementById("addChannel").addEventListener("click", () => {
       const name = window.prompt("Name your new text channel");
       if (!name?.trim()) return;

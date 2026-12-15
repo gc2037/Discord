@@ -13,3 +13,11 @@ The camera and screen-share buttons use your browser's media permission prompts 
 ## Developer mode
 
 Select **Dev mode** and enter `8126` to open the local diagnostics panel. This passcode is hard-coded in `app.js` for this prototype. It is not authentication or a security feature; do not use it to protect sensitive tools or data.
+
+## AI helper
+
+The AI helper is a local preview with built-in answers for common app questions. It does not connect to an AI model or send prompts to a service.
+
+## License
+
+This project is available under the MIT License; see `LICENSE`.

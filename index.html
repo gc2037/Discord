@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11131b">
   <title>Orbit — community chat</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -57,6 +58,7 @@
           <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <input id="searchInput" type="search" placeholder="Search messages" autocomplete="off">
         </label>
+        <button class="ai-button" id="aiHelperButton" aria-label="Open AI helper" title="Open AI helper"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>AI helper</span></button>
         <button class="dev-button" id="devModeButton" title="Open developer mode"><svg viewBox="0 0 24 24" fill="none"><path d="m8 7-5 5 5 5M16 7l5 5-5 5m-2-13-4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev mode</span></button>
       </header>
       <section class="media-dock" id="mediaDock" aria-label="Local media preview" hidden>
