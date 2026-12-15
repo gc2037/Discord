@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <title>Orbit — community chat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <nav class="server-rail" aria-label="Communities">
+      <button class="brand-mark" aria-label="Orbit home" title="Orbit home">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 7.3a4.7 4.7 0 1 0 4.7 4.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.1" cy="4.9" r="2.1" fill="currentColor"/></svg>
+      </button>
+      <div class="rail-divider"></div>
+      <button class="server-icon active" title="The Commons" aria-label="The Commons">✦</button>
+      <button class="server-icon" title="Design Club" aria-label="Design Club">◈</button>
+      <button class="server-icon" title="Game Lounge" aria-label="Game Lounge">⌘</button>
+      <button class="server-icon add" id="addServer" title="Add a community" aria-label="Add a community">+</button>
+      <div class="server-spacer"></div>
+      <button class="server-icon" id="themeToggle" title="Toggle light theme" aria-label="Toggle theme">☼</button>
+      <button class="server-icon" title="Your profile" aria-label="Your profile"><span class="user-avatar" style="width:28px;height:28px;flex-basis:28px">YO</span><i class="online-dot"></i></button>
+    </nav>
+
+    <aside class="sidebar">
+      <header class="workspace-head">
+        <div><div class="workspace-title" id="workspaceTitle">The Commons</div><div class="workspace-subtitle">A little corner of the internet</div></div>
+        <button class="icon-button" id="inviteButton" aria-label="Invite people" title="Invite people"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="sidebar-scroll">
+        <div class="section-label"><span>Text channels</span><button id="addChannel" aria-label="Add a text channel">+</button></div>
+        <div class="channel-list" id="channelList"></div>
+        <div class="section-label" style="margin-top:24px"><span>Direct messages</span><button id="addDm" aria-label="New message">+</button></div>
+        <div class="channel-list" id="dmList"></div>
+      </div>
+      <footer class="user-card">
+        <div class="user-avatar">YO</div>
+        <div class="user-details"><div class="user-name">youonline</div><div class="user-status">● Here for the vibes</div></div>
+        <div class="profile-actions">
+          <button class="icon-button" id="muteButton" aria-label="Toggle mute" title="Toggle mute"><svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3.3l-.2-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.6-2.8 1.1-.9a7.3 7.3 0 0 1 0-1.8l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.5-.9l.2-1.5h3.3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.6 2.8-1.1.9a7.3 7.3 0 0 1 0 1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" transform="translate(-1 -1)"/></svg></button>
+        </div>
+      </footer>
+    </aside>
+
+    <section class="chat" aria-label="Chat">
+      <header class="topbar">
+        <div class="topbar-channel"><span id="currentSymbol">#</span><span id="currentChannel">general</span></div>
+        <div class="topbar-description" id="channelDescription">The place for everything and nothing</div>
+        <div class="topbar-spacer"></div>
+        <button class="icon-button top-icon" id="notificationsButton" aria-label="Toggle notifications" title="Toggle notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-button top-icon" id="pinButton" aria-label="Pinned messages" title="Pinned messages"><svg viewBox="0 0 24 24" fill="none"><path d="m16 4 4 4-3 1-3 4 2 2-1 1-3-2-5 6-.8-.8 5-6-2-3 1-1 2 2 4-3 1-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        <button class="icon-button media-control" id="screenShareButton" aria-label="Share your screen" title="Share your screen"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8m-4-4v4m-3-9 2-2 2 2 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="icon-button media-control" id="cameraButton" aria-label="Start camera" title="Start camera"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m16 10 5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+        <label class="search-box" aria-label="Search messages">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="Search messages" autocomplete="off">
+        </label>
+        <button class="ai-button" id="aiHelperButton" aria-label="Open AI helper" title="Open AI helper"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>AI helper</span></button>
+        <button class="dev-button" id="devModeButton" title="Open developer mode"><svg viewBox="0 0 24 24" fill="none"><path d="m8 7-5 5 5 5M16 7l5 5-5 5m-2-13-4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dev mode</span></button>
+      </header>
+      <section class="media-dock" id="mediaDock" aria-label="Local media preview" hidden>
+        <div class="media-preview-wrap">
+          <video id="mediaPreview" autoplay playsinline muted></video>
+          <div class="media-caption"><span id="mediaStatus">Camera preview</span><button class="btn" id="stopMediaButton">Stop</button></div>
+        </div>
+        <p class="media-note">Preview only — this capture is not being broadcast.</p>
+      </section>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="composer-wrap">
+        <form class="composer" id="messageForm">
+          <button type="button" class="icon-button" id="emojiButton" aria-label="Add emoji" title="Add a wave">☺</button>
+          <textarea id="messageInput" rows="1" placeholder="Message #general" aria-label="Write a message"></textarea>
+          <div class="composer-tools">
+            <button type="button" class="icon-button" id="attachButton" aria-label="Attach a file" title="Attach a file">＋</button>
+            <button type="submit" class="send-button" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" fill="none"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </form>
+        <div class="composer-hint">Press <b>Enter</b> to send · <b>Shift + Enter</b> for a new line</div>
+      </div>
+    </section>
+  </main>
+  <div id="overlayRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
